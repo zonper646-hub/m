@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MCodes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+
+<!-- HEADER -->
+<header class="app-header">
+  <button class="burger-btn" onclick="openBurger()">
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><rect width="16" height="2" rx="1" fill="currentColor"/><rect y="5" width="12" height="2" rx="1" fill="currentColor"/><rect y="10" width="16" height="2" rx="1" fill="currentColor"/></svg>
+  </button>
+  <div class="logo">
+    <div class="logo-coin">&lt;M&gt;</div>
+    <div class="logo-text">
+      <span class="logo-name">MCodes</span>
+      <span class="logo-sub" id="headerNick">mohitovski codes</span>
+    </div>
+  </div>
+  <div class="header-xp" id="headerXP">[★] 0 XP · Lv.1</div>
+</header>
+
+<!-- CAROUSEL NAV -->
+<div class="carousel-nav">
+  <div class="carousel-title" id="carouselTitle">Cards</div>
+  <div class="carousel-dots" id="carouselDots"></div>
+</div>
+
+<!-- CAROUSEL -->
+<div class="carousel-wrapper">
+  <div class="carousel-track" id="carouselTrack">
+
+    <!-- SLIDE: CARDS -->
+    <div class="slide" id="slide-cards">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:4px">
+        <div>
+          <div class="sec-title" style="margin-bottom:2px">HTML Cards</div>
+          <div class="sec-sub">Tap to flip. Learn marks as known.</div>
+        </div>
+        <button onclick="openCardsShop()" style="padding:6px 12px;border-radius:8px;background:var(--purple-dim);border:1px solid rgba(124,58,237,.3);color:var(--purple);font-family:var(--mono);font-size:.72rem;font-weight:700;cursor:pointer;white-space:nowrap;margin-top:2px">[+] App</button>
+      </div>
+      <div class="cards-filter-bar" id="cardsFilterBar"></div>
+      <div class="cards-progress" id="cardsProgressRow"></div>
+      <div class="cards-grid" id="cardsGrid"></div>
+    </div>
+
+    <!-- SLIDE: EXAM -->
+    <div class="slide" id="slide-exam">
+      <div class="sec-title">Exam</div>
+      <div class="sec-sub">Test your knowledge — choose difficulty</div>
+      <div id="examArea"></div>
+    </div>
+
+    <!-- SLIDE: PRACTICE -->
+    <div class="slide" id="slide-practice">
+      <div class="sec-title">Practice</div>
+      <div class="sec-sub">Write HTML, see live preview, complete tasks</div>
+      <div class="practice-toolbar">
+        <select class="tpl-select" onchange="loadTpl(this)">
+          <option value="">Template...</option>
+          <option value="landing">Landing</option>
+          <option value="blog">Blog</option>
+          <option value="form">Contact Form</option>
+          <option value="table">Table</option>
+        </select>
+      </div>
+      <div class="practice-wrap">
+        <div class="editor-pane">
+          <div class="pane-header">
+            <span class="pane-title">EDITOR</span>
+            <div class="pane-actions" style="position:relative">
+              <button class="pane-btn snippet-btn" onclick="toggleSnippets()">+ Snippets</button>
+              <div class="snippet-dropdown" id="snippetDropdown">
+                <div class="snippet-item" onclick="insertSnippet('header')">header</div>
+                <div class="snippet-item" onclick="insertSnippet('nav')">nav</div>
+                <div class="snippet-item" onclick="insertSnippet('section')">section</div>
+                <div class="snippet-item" onclick="insertSnippet('footer')">footer</div>
+                <div class="snippet-item" onclick="insertSnippet('form')">form</div>
+                <div class="snippet-item" onclick="insertSnippet('table')">table</div>
+              </div>
+              <button class="pane-btn validate-btn" onclick="validateCode()">✓ Check</button>
+              <button class="pane-btn apply-btn" onclick="applyCode()">▶ Run</button>
+              <button class="pane-btn clear-btn" onclick="clearCode()">✕</button>
+            </div>
+          </div>
+          <div class="editor-container">
+            <div class="line-numbers" id="lineNumbers"><span class="line-num">1</span></div>
+            <div class="code-area">
+              <div class="code-highlight" id="codeHighlight"></div>
+              <textarea class="code-textarea" id="codeEditor" spellcheck="false"></textarea>
+              <div class="ac-list" id="acList"></div>
+            </div>
+          </div>
+          <div class="validate-msg" id="validateMsg"></div>
+        </div>
+        <div class="preview-pane">
+          <div class="pane-header"><span class="pane-title">PREVIEW</span></div>
+          <iframe class="preview-frame" id="previewFrame"></iframe>
+        </div>
+      </div>
+      <div class="errors-panel">
+        <div class="errors-title">[!] Exam Errors <button class="clear-btn" style="font-size:.68rem;padding:2px 7px;margin-left:auto" onclick="clearErrors()">clear</button></div>
+        <div class="error-tag-list" id="errorTagList"></div>
+      </div>
+    </div>
+
+    <!-- SLIDE: CHEATSHEET -->
+    <div class="slide" id="slide-cheat">
+      <div class="cheat-header">
+        <div><div class="sec-title">Cheatsheet</div></div>
+        <div style="display:flex;gap:8px">
+          <input class="cheat-search" id="cheatSearch" placeholder="Search..." oninput="searchCheat(this.value)">
+          <button class="export-btn" onclick="exportPDF()">↓ PDF</button>
+        </div>
+      </div>
+      <div id="cheatContent"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<footer class="bottom-nav">
+  <button class="bnav-btn" id="bnavProfile" onclick="openOverlay('profile')">
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="7" r="4" stroke="currentColor" stroke-width="1.5"/><path d="M3 17c0-3.3 3.1-6 7-6s7 2.7 7 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    <span>Profile</span>
+  </button>
+  <button class="bnav-home" onclick="openCarouselHome()">
+    <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M11 2L2 9v11h6v-6h6v6h6V9L11 2z" fill="currentColor" opacity=".9"/></svg>
+  </button>
+  <button class="bnav-btn" id="bnavKiosk" onclick="openOverlay('kiosk')">
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2" y="8" width="16" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M6 8V6a4 4 0 018 0v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="13" r="1.5" fill="currentColor"/></svg>
+    <span>Kiosk</span>
+  </button>
+</footer>
+
+<!-- BURGER MENU -->
+<div class="burger-backdrop" id="burgerBackdrop" onclick="closeBurger()"></div>
+<div class="burger-panel" id="burgerPanel">
+  <div class="burger-head">
+    <span class="burger-head-title">Sections</span>
+    <button class="burger-close" onclick="closeBurger()">✕</button>
+  </div>
+  <div class="burger-hint">Drag to reorder · tap eye to hide</div>
+  <div class="burger-list" id="burgerList"></div>
+  <div class="burger-footer"><button class="burger-reset-btn" onclick="resetSectionOrder()">Reset order</button></div>
+</div>
+
+<!-- OVERLAY -->
+<div class="ov-backdrop" id="ovBackdrop"></div>
+<div class="ov-win" id="ovWin">
+  <div class="ov-header">
+    <div class="ov-title" id="ovTitle"></div>
+    <button class="ov-close" id="ovClose"><div class="ov-close-ring"></div>✕</button>
+  </div>
+  <div class="ov-body" id="ovBody"></div>
+</div>
+
+<!-- WELCOME SCREEN -->
+<div class="welcome" id="welcomeScreen">
+  <div class="welcome-logo">&lt;M&gt;</div>
+  <div class="welcome-title">MCodes</div>
+  <div class="welcome-sub-title">mohitovski codes</div>
+  <div class="welcome-desc">Hello, Coder! An interactive HTML trainer from mohitovski.</div>
+  <div class="welcome-features">
+    <div class="welcome-feat" style="animation-delay:.1s"><span class="feat-icon">[C]</span><div class="feat-text"><strong>34 Cards</strong><span>All HTML tags with 3D flip</span></div></div>
+    <div class="welcome-feat" style="animation-delay:.2s"><span class="feat-icon">[E]</span><div class="feat-text"><strong>Exam</strong><span>20 questions, 3 difficulty levels</span></div></div>
+    <div class="welcome-feat" style="animation-delay:.3s"><span class="feat-icon">[P]</span><div class="feat-text"><strong>Practice</strong><span>Live editor + 10 tasks</span></div></div>
+    <div class="welcome-feat" style="animation-delay:.4s"><span class="feat-icon">[S]</span><div class="feat-text"><strong>Cheatsheet</strong><span>60+ tags with search</span></div></div>
+    <div class="welcome-feat" style="animation-delay:.5s"><span class="feat-icon">[%]</span><div class="feat-text"><strong>XP &amp; Levels</strong><span>Streaks, achievements, M-COIN</span></div></div>
+  </div>
+  <button class="welcome-btn" onclick="startApp()">Start Learning →</button>
+</div>
+
+<div class="toast" id="toast"></div>
+<div id="themeBgLayer"></div>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>
